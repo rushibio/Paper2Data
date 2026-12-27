@@ -1,50 +1,30 @@
-# Genomic Data Extractor
+# Paper2Data - Genomic Literature Data Extractor
 
-A Python-based tool for extracting genomic cohort, assay,
-dataset and repository information from scientific literature.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rushibio/Paper2Data/blob/main/DataExtractor_Colab.ipynb)
 
-## Project status
+A vectorless, evidence-backed pipeline for extracting genomic cohorts, non-conflated sample counts, verified repository accessions, and patient- or sample-level somatic mutation tables from biomedical literature.
 
-Development / experimental release.
+## Quick Start (Google Colab)
+1. Click **Open in Colab** above.
+2. Add `GEMINI_API_KEY` to **Colab Secrets** (key icon in the left sidebar) and enable notebook access.
+3. Run the setup cell to clone the repository and install dependencies, then launch `launch_colab_ui()`.
 
-## Main objectives
+## Repository Layout
+- `DataExtractor_Colab.ipynb` - 2-cell Colab launcher.
+- `requirements.txt` - Python dependencies (including `pydantic`, `httpx`, `openpyxl`, `pymupdf`, `google-genai`, `ipywidgets`, `nest-asyncio`).
+- `data_extractor/pipeline.py` - End-to-end extraction, verification, and export runner.
+- `data_extractor/ingestion/fetcher.py` - Multi-source metadata and full-text acquisition with retry/cache fallbacks.
+- `data_extractor/doc_intelligence/supp_inspector.py` - NCBI `pmc-oa-opendata` S3 supplementary acquisition, archive unpacking, and table classification.
+- `data_extractor/storage/db.py` - SQLite state store with automatic schema migration.
+- `data_extractor/storage/exporter.py` - CSV and 6-sheet Excel workbook exporter (`1_Paper_Summary` first).
+- `data_extractor/ui/colab_app.py` - Interactive Colab widget UI and export download buttons.
 
-- DOI, PMID and PMCID-based paper discovery
-- Supplementary file discovery and parsing
-- Cohort and sample metadata extraction
-- Genomic assay and dataset identification
-- Repository accession detection
-- Evidence-backed data extraction
-- Structured Excel and CSV exports
+## Outputs
+- `Paper_Summary.csv` - 1 row per paper (presence/absence of mutation tables, clinical sheets, repositories, and skip reasons).
+- `Paper_Manifest.csv` & `Cohort_Dataset_Catalogue.csv` - Paper metadata and cohort-level records.
+- `Supplementary_Inspection.csv` - Sheet-level audit log.
+- `Output.xlsx` - 6-sheet workbook (`1_Paper_Summary` through `6_Supplementary_Inspection`).
 
-## Repository structure
-
-```text
-genomic-data-extractor/
-├── data_extractor/
-├── requirements.txt
-├── README.md
-└── DataExtractor_Colab.ipynb
-```
-
-## Installation
-
-```bash
-git clone https://github.com/rushibio/genomic-data-extractor.git
-cd genomic-data-extractor
-pip install -r requirements.txt
-```
-
-## Important
-
-This is an experimental research tool. Extracted information
-and repository accessions should be checked against the
-original publication and official repository records.
-
-Do not commit API keys, access tokens, controlled-access
-data, private patient data, local databases or downloaded
-research datasets.
-
-## Author
-
-rushibio
+## Notes & Scope
+- No LangChain, LlamaIndex, or vector DBs (FAISS/Chroma).
+- Controlled/TRE datasets (e.g., Genomics England, dbGaP, GSA-Human) remain flagged as restricted rather than fabricated as open downloads.
