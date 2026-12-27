@@ -1,0 +1,49 @@
+project_name: "cca_11_study_benchmark"
+contact_email: "researcher@example.com"
+
+include_cancers:
+  - "cholangiocarcinoma"
+  - "CCA"
+  - "iCCA"
+  - "eCCA"
+  - "biliary tract cancer"
+  - "biliary tract carcinoma"
+  - "BTC"
+  - "hepato-cholangiocarcinoma"
+
+exclude_cancers:
+  - "colorectal cancer"
+  - "CRC"
+  - "gallbladder carcinoma only"
+
+target_techniques:
+  - "WGS"
+  - "whole-genome sequencing"
+  - "whole genome sequencing"
+  - "WES"
+  - "WXS"
+  - "whole-exome sequencing"
+  - "whole exome sequencing"
+  - "TGS"
+  - "targeted sequencing"
+  - "targeted amplicon sequencing"
+  - "targeted gene sequencing"
+
+target_countries:
+  - "China"
+  - "Thailand"
+  - "Japan"
+  - "Singapore"
+  - "India"
+  - "USA"
+  - "France"
+  - "Italy"
+  - "Romania"
+
+exclude_sample_types:
+  - "cell line"
+  - "organoid"
+  - "PDX"
+  - "mouse"
+  - "review"
+  - "meta-analysis"

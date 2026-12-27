@@ -1,0 +1,39 @@
+contact_email: researcher@example.com
+exclude_cancers:
+- cholangiocarcinoma
+- CCA
+- biliary tract
+exclude_sample_types:
+- cell line
+- organoid
+- PDX
+- mouse
+- review
+- meta-analysis
+include_cancers:
+- colorectal cancer
+- CRC
+- colon cancer
+- rectal cancer
+- COAD
+- READ
+project_name: crc_discovery
+target_countries:
+- China
+- Japan
+- Singapore
+- Taiwan
+- Thailand
+- Hong Kong
+- Malaysia
+- South Korea
+- USA
+- MSK
+target_techniques:
+- WGS
+- whole-genome sequencing
+- WES
+- WXS
+- whole-exome sequencing
+- TGS
+- targeted sequencing

@@ -1,0 +1,55 @@
+project_name: "crc_asian_msk_discovery"
+contact_email: "researcher@example.com"  # Used politely for Unpaywall/OpenAlex APIs
+
+include_cancers:
+  - "colorectal cancer"
+  - "colorectal carcinoma"
+  - "colorectal adenocarcinoma"
+  - "colon cancer"
+  - "rectal cancer"
+  - "CRC"
+  - "COAD"
+  - "READ"
+
+exclude_cancers:
+  - "cholangiocarcinoma"
+  - "CCA"
+  - "iCCA"
+  - "eCCA"
+  - "biliary tract"
+  - "gallbladder"
+
+target_techniques:
+  - "WGS"
+  - "whole-genome sequencing"
+  - "whole genome sequencing"
+  - "WES"
+  - "WXS"
+  - "whole-exome sequencing"
+  - "whole exome sequencing"
+  - "TGS"
+  - "targeted sequencing"
+  - "targeted gene sequencing"
+  - "panel sequencing"
+
+target_countries:
+  - "China"
+  - "Japan"
+  - "Thailand"
+  - "Singapore"
+  - "Taiwan"
+  - "Hong Kong"
+  - "Malaysia"
+  - "South Korea"
+  - "USA"
+  - "MSK"
+
+exclude_sample_types:
+  - "cell line"
+  - "organoid"
+  - "PDX"
+  - "xenograft"
+  - "mouse"
+  - "murine"
+  - "review"
+  - "meta-analysis"

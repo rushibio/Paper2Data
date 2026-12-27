@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+*token*
+*secret*
+
+# Runtime/cache/database
+cache/
+data_extractor/cache/
+outputs/
+output/
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+*.log
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
