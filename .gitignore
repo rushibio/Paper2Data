@@ -29,3 +29,24 @@ uploads/
 # OS
 .DS_Store
 Thumbs.db
+
+# Secrets and local configuration
+.env
+.env.*
+.config/
+
+# Runtime files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.log
+*.tmp
+
+# Local databases and generated outputs
+*.db
+*.sqlite
+*.sqlite3
+cache/
+outputs/
+output/
+uploads/
